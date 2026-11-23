@@ -40,3 +40,12 @@ and reverted for `adapter-mongodb`, per the integrations catalog). `adapter-mong
 currently the live backend for any demo, so this doesn't affect production today, but
 it's the same underlying failure class as the Supabase pooler error above if you're
 standing up your own MongoDB-backed deployment.
+
+### `SanityApiError: transaction failed: Insufficient permissions; permission "update" required`
+
+The deployment's Sanity token can read but not write. Seeding still works for pages that
+already exist, but anything that edits a CMS page (the admin CMS editor, the copilot's page
+edits, and seed steps that add a section to an existing page) is refused. Since v0.58.0 the
+seed step logs a warning instead of failing the page. To allow writes, give the deployment an
+Editor-scoped token (Sanity → API → Tokens) in `SANITY_TOKEN`
+and redeploy.

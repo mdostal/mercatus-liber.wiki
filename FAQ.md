@@ -8,17 +8,21 @@ after a period of inactivity, and a paused backend makes the demo's catalog read
 This is a real, disclosed tradeoff (see the [Decisions Log](Decisions-Log) →
 `free-tier-resilience-and-keepalive`), not a hidden bug: the app detects this specific
 failure shape and renders an honest "this demo may be asleep" state with a retry button
-instead of a raw error page, and a daily automated job attempts to wake/revive affected
-backends. If a demo is still down after a retry, the underlying free account may need
-manual recreation — check the repo's GitHub Actions tab for the keep-alive job's latest run.
+instead of a raw error page. Two scheduled GitHub Actions jobs watch the demos:
+[Keep-alive](https://github.com/mdostal/mercatus-liber/actions/workflows/keepalive.yml) pings
+and, if needed, revives the Supabase database every 8 hours, and
+[Sample health](https://github.com/mdostal/mercatus-liber/actions/workflows/sample-health.yml)
+loads every store's pages every 6 hours and opens a `sample-down` issue when one fails. If a
+demo is still down after a retry, check those runs; the free account may need manual recreation.
 
 ### Is this production-ready?
 
-Read the README's own current status line rather than assuming either "yes" or the
-project's older framing: as of 2026-09-22 the full commerce loop (catalog, marketing
-catalog, search, PDP, CMS, cart, checkout, Stripe payments, orders, accounts, inventory,
-plugins) is built and shipped, four persistence adapters are real (SQLite, Postgres,
-MongoDB, Convex), and three genuinely distinct demo stores run live in production. Several
+It's pre-1.0 and not on npm yet. The full commerce loop (catalog, marketing catalog,
+search, product pages, CMS, cart, checkout, Stripe payments, orders, accounts, inventory,
+plugins) is built, three sample stores run live, and a real store
+([shop.mdostal.com](https://shop.mdostal.com)) runs on it. Releases are tagged on
+[GitHub](https://github.com/mdostal/mercatus-liber/releases) with packed builds attached;
+see [What's new](https://mercatus-liber-docs.vercel.app/whats-new) for the latest. Several
 third-party integrations are real and unit-tested but currently credential-gated rather
 than live-verified end to end — see the [integrations catalog](https://mercatus-liber-docs.vercel.app/integrations)
 for the exact status of each one. Treat the README's own status line as the current source

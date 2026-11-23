@@ -24,4 +24,9 @@ catalog, architecture), see **[the docs site](https://mercatus-liber-docs.vercel
   [commerce.mdostal.com](https://commerce.mdostal.com) are additive, not replaced, and still
   work the same as before. Full detail on the [sample stores doc
   page](https://mercatus-liber-docs.vercel.app/sample-stores).
+- **Releases:** [github.com/mdostal/mercatus-liber/releases](https://github.com/mdostal/mercatus-liber/releases),
+  with [What's new](https://mercatus-liber-docs.vercel.app/whats-new) on the docs site.
+- **Are the samples up?** The
+  [Sample health](https://github.com/mdostal/mercatus-liber/actions/workflows/sample-health.yml)
+  run history, and any open [`sample-down` issue](https://github.com/mdostal/mercatus-liber/issues?q=label%3Asample-down).
 - **Repo:** [github.com/mdostal/mercatus-liber](https://github.com/mdostal/mercatus-liber)
